@@ -1,4 +1,6 @@
 import Link from "next/link";
+import SiteNav from "@/components/site-nav";
+import SiteFooter from "@/components/site-footer";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -36,89 +38,57 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   }
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-6 pb-20 pt-14 md:px-8">
-      <Link className="text-sm text-[#facc15] hover:underline" href="/">
-        Back to Home
-      </Link>
+    <>
+      <SiteNav />
+      <main className="sub container">
+        <header className="sub__head">
+          <Link className="back-link" href="/#services">Back to services</Link>
+          <p className="sub__meta">AI automation service</p>
+          <h1>{service.title}</h1>
+          <p className="lead">{service.subtitle}</p>
+          <div className="actions">
+            <a className="btn" href="/contact?subject=Free%20Demo%20Request">Book a free demo</a>
+            <a className="btn btn--line" href="/contact?subject=Service%20Discussion">Discuss this service</a>
+          </div>
+        </header>
 
-      <section className="mt-5 rounded-3xl border border-white/20 bg-[#111111]/85 p-7 md:p-9">
-        <p className="text-xs uppercase tracking-[0.2em] text-[#facc15]">
-          AI Automation Service
-        </p>
-        <h1 className="mt-3 font-title text-4xl md:text-5xl">{service.title}</h1>
-        <p className="mt-3 max-w-3xl text-lg text-[#facc15]">{service.subtitle}</p>
-        <p className="mt-4 max-w-3xl text-[#f5f5f5]">{service.description}</p>
-
-        <div className="mt-7 flex flex-wrap gap-3">
-          <a
-            className="rounded-full bg-[#facc15] px-5 py-2 text-sm font-semibold text-[#000000] transition hover:bg-[#fde047]"
-            href="/contact?subject=Free%20Demo%20Request"
-          >
-            Book a Free Demo
-          </a>
-          <a
-            className="rounded-full border border-white/30 px-5 py-2 text-sm font-semibold transition hover:border-[#facc15] hover:text-[#facc15]"
-            href="/contact?subject=Service%20Discussion"
-          >
-            Discuss This Service
-          </a>
+        <div className="rows">
+          <section className="row">
+            <h2>What it does</h2>
+            <div className="row__body"><p>{service.description}</p></div>
+          </section>
+          <section className="row">
+            <h2>What you get out of it</h2>
+            <div className="row__body">
+              <ul className="bullets">{service.outcomes.map((item) => <li key={item}>{item}</li>)}</ul>
+            </div>
+          </section>
+          <section className="row">
+            <h2>What I can build</h2>
+            <div className="row__body">
+              <ul className="bullets">{service.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
+            </div>
+          </section>
+          <section className="row">
+            <h2>How I work</h2>
+            <div className="row__body">
+              <ol className="steps">{service.process.map((item) => <li key={item}>{item}</li>)}</ol>
+            </div>
+          </section>
+          <section className="row">
+            <h2>Best for</h2>
+            <div className="row__body"><p>Small businesses, service providers, coaching institutes, shops, and creators who want to automate recurring customer or content workflows.</p></div>
+          </section>
+          <section className="row">
+            <h2>Want to automate this workflow?</h2>
+            <div className="row__body">
+              <p>I can create a free mini-demo tailored to your business workflow within 24 hours.</p>
+              <div className="actions"><a className="btn" href="/contact?subject=Free%20Demo%20Request">Get a free demo</a></div>
+            </div>
+          </section>
         </div>
-      </section>
-
-      <section className="mt-10 grid gap-6 md:grid-cols-3">
-        {service.outcomes.map((item) => (
-          <article
-            key={item}
-            className="rounded-2xl border border-white/20 bg-[#111111]/80 p-6 shadow-lg transition duration-300 hover:-translate-y-1 hover:border-[#facc15]/60 hover:bg-[#151515]"
-          >
-            <p className="text-sm text-[#f5f5f5]">{item}</p>
-          </article>
-        ))}
-      </section>
-
-      <section className="mt-10 grid gap-6 md:grid-cols-2">
-        <article className="rounded-2xl border border-white/20 bg-[#111111]/80 p-6">
-          <h2 className="font-title text-2xl">What I Can Build</h2>
-          <ul className="mt-4 space-y-2 text-sm text-[#f5f5f5]">
-            {service.deliverables.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </article>
-
-        <article className="rounded-2xl border border-white/20 bg-[#111111]/80 p-6">
-          <h2 className="font-title text-2xl">How I Work</h2>
-          <ol className="mt-4 space-y-2 text-sm text-[#f5f5f5]">
-            {service.process.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ol>
-        </article>
-      </section>
-
-      <section className="mt-10 rounded-2xl border border-white/20 bg-[#111111]/80 p-6">
-        <h2 className="font-title text-2xl">Best For</h2>
-        <p className="mt-3 text-sm text-[#f5f5f5]">
-          Small businesses, service providers, coaching institutes, shops, and
-          creators who want to automate recurring customer or content workflows.
-        </p>
-      </section>
-
-      <section className="mt-10 rounded-3xl border border-white/20 bg-[#0f0f0f]/85 p-8">
-        <h2 className="font-title text-3xl">Want to automate this workflow?</h2>
-        <p className="mt-4 max-w-2xl text-[#f5f5f5]">
-          I can create a free mini-demo tailored to your business workflow
-          within 24 hours.
-        </p>
-        <div className="mt-6 flex flex-wrap gap-4">
-          <a
-            className="rounded-full bg-[#facc15] px-6 py-3 text-sm font-semibold text-[#000000] transition hover:bg-[#fde047]"
-            href="/contact?subject=Free%20Demo%20Request"
-          >
-            Get Free Demo
-          </a>
-        </div>
-      </section>
-    </main>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

@@ -7,6 +7,12 @@ export const size = {
 };
 export const contentType = "image/png";
 
+// Vantage palette, as hex for the image renderer
+const paper = "#06090c";
+const ink = "#eef1f3";
+const muted = "#8c969e";
+const lime = "#c6f05a";
+
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
@@ -18,35 +24,21 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          background:
-            "radial-gradient(circle at 85% 15%, rgba(250,204,21,0.38), transparent 38%), radial-gradient(circle at 10% 90%, rgba(234,179,8,0.2), transparent 45%), linear-gradient(150deg, #050505 0%, #111111 45%, #0a0a0a 100%)",
-          color: "#ffffff",
-          fontFamily: "Segoe UI",
+          background: paper,
+          color: ink,
+          fontFamily: "sans-serif",
         }}
       >
-        <div
-          style={{
-            fontSize: 30,
-            letterSpacing: 2,
-            color: "#facc15",
-            textTransform: "uppercase",
-          }}
-        >
-          Ayush Sharma
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ fontSize: 30 }}>Ayush Sharma</div>
+          <div style={{ display: "flex", background: lime, color: "#0f1a05", fontSize: 24, padding: "12px 24px", borderRadius: 999 }}>Start a project</div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <div
-            style={{
-              fontSize: 70,
-              lineHeight: 1.08,
-              fontWeight: 700,
-              maxWidth: 980,
-            }}
-          >
-            Full Stack Developer & AI Builder
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <div style={{ fontSize: 88, lineHeight: 1, fontWeight: 300, letterSpacing: -3, maxWidth: 900 }}>
+            Websites that get shops found
           </div>
-          <div style={{ fontSize: 32, color: "#e5e7eb", maxWidth: 980 }}>
-            Creator of BoringTools (101 micro-utilities). Next.js, TypeScript, Python, FastAPI & WASM.
+          <div style={{ fontSize: 30, color: muted, maxWidth: 900 }}>
+            Fast websites for small shops, built start to finish. Creator of BoringTools.
           </div>
         </div>
       </div>

@@ -44,3 +44,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local working files
+/Claude outputs/
+/.hallmark/shots/
+/.hallmark/before/

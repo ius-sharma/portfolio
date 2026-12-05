@@ -1,71 +1,52 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Manrope, Syne } from "next/font/google";
+import "@fontsource-variable/geologica/full.css";
 import { Analytics } from "@vercel/analytics/next";
 import { siteName, siteUrl } from "./seo-config";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-});
-
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
-    default: "Ayush Sharma | Full Stack Developer & AI Builder",
+    default: "Ayush Sharma | Websites for Small Shops & Businesses",
     template: "%s | Ayush Sharma",
   },
   description:
-    "Portfolio of Ayush Sharma: Full Stack Developer & AI Builder. Creator of BoringTools (101 web utilities). Skilled in Next.js, React, TypeScript, Python, FastAPI, Node.js, and WebAssembly.",
+    "Ayush Sharma designs and builds fast websites for small shops and businesses, start to finish, plus AI chatbots and lead automation. Creator of BoringTools (101 tools in 100 days).",
   applicationName: siteName,
   keywords: [
     "Ayush Sharma",
-    "Full Stack Developer",
-    "Software Engineer",
-    "SDE Intern",
-    "Next.js Developer",
-    "React Developer",
-    "TypeScript",
-    "FastAPI",
-    "Node.js",
-    "WebAssembly",
-    "Groq API",
+    "website for small business",
+    "shop website",
+    "freelance web developer",
+    "web design for shops",
+    "Next.js developer",
+    "AI chatbot for business",
+    "lead automation",
     "BoringTools",
-    "Marwadi University",
-    "AI Integration",
   ],
   openGraph: {
     type: "website",
-    locale: "en_IN",
+    locale: "en_US",
     url: "/",
-    title: "Ayush Sharma | Full Stack Developer & AI Builder",
+    title: "Ayush Sharma | Websites for Small Shops & Businesses",
     description:
-      "Explore Ayush Sharma's portfolio featuring BoringTools, AI systems, full stack web apps, case studies, and engineering projects.",
+      "Fast websites for small shops and businesses, built start to finish by Ayush Sharma.",
     siteName,
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Ayush Sharma portfolio preview",
+        alt: "Ayush Sharma: websites that get shops found",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ayush Sharma | Full Stack Developer & AI Builder",
+    title: "Ayush Sharma | Websites for Small Shops & Businesses",
     description:
-      "Explore Ayush Sharma's portfolio featuring BoringTools, AI systems, full stack web apps, and case studies.",
+      "Fast websites for small shops and businesses, built start to finish by Ayush Sharma.",
     images: ["/opengraph-image"],
   },
   alternates: {
@@ -81,9 +62,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${syne.variable} ${geistMono.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full">
         {children}
         <Analytics />
       </body>
