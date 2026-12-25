@@ -1,162 +1,134 @@
 import Image from "next/image";
 import Link from "next/link";
-import ScanFigure from "@/components/scan-figure";
-import HomeContactForm from "@/components/home-contact-form";
 import SiteNav from "@/components/site-nav";
-import SiteFooter from "@/components/site-footer";
-import type { Metadata } from "next";
+import Reveal from "@/components/reveal";
+import { FridayPreview } from "@/components/friday-screens";
+import { Morph } from "@/components/morph";
+import { Facts, Fill, Words } from "@/components/words";
 import { profile } from "@/lib/content/profile";
+import { allContributionsHref, contributions, facts, skills, youtube } from "@/lib/content/about";
+import { projects } from "@/lib/content/projects";
 
-export const metadata: Metadata = {
-  title: { absolute: "Ayush Sharma | Websites for Small Shops & Businesses" },
-  description:
-    "Ayush Sharma designs and builds fast websites for small shops and businesses, start to finish, plus AI chatbots and lead automation. Creator of BoringTools (101 tools in 100 days).",
-  alternates: {
-    canonical: "/",
-  },
-};
-
-const more = [
-  { slug: "ai-resume-analyzer", name: "AI Resume Analyzer", what: "Scores a PDF resume and lists missing skills", stack: "React, Node.js, Groq", href: "/projects/ai-resume-analyzer", label: "Case study" },
-  { slug: "ai-code-reviewer", name: "AI Code Reviewer", what: "Reviews code and suggests fixes in plain English", stack: "Next.js, Express, Monaco", href: "/projects/ai-code-reviewer", label: "Case study" },
-  { slug: "bhaichara", name: "Bhaichara", what: "Answers student questions about campus life", stack: "React, Express, MongoDB", href: "https://github.com/ius-sharma/bhaichara-client", label: "Code" },
-  { slug: "vakiogiri", name: "Vakiogiri", what: "Finds the useful clips in long videos", stack: "FastAPI, Next.js, Supabase", href: null, label: "In development" },
-];
-
-const services = [
-  { title: "Shop websites", line: "A fast site that shows what you sell, where you are and how to reach you.", href: "/contact?subject=Shop%20website", cta: "Ask for a quote" },
-  { title: "AI chatbots", line: "Answers customer questions on your site and WhatsApp, day and night.", href: "/services/ai-chatbots", cta: "How it works" },
-  { title: "Lead automation", line: "Every enquiry captured, routed and followed up on time.", href: "/services/lead-automation", cta: "How it works" },
-  { title: "AI content workflows", line: "Posts and captions drafted faster, in your own voice.", href: "/services/ai-content-workflows", cta: "How it works" },
+const reach = [
+  { label: "GitHub", value: "ius-sharma", href: profile.github },
+  { label: "LinkedIn", value: "Ayush Sharma", href: profile.linkedin },
+  { label: "YouTube", value: "@ocnayush", href: youtube },
 ];
 
 export default function Home() {
   return (
-    <div className="relative" id="top">
-      <SiteNav home />
-
-      <section className="hero container">
-        <div className="hero__grid">
-          <div className="hero__text">
-            <h1>Websites that get shops found</h1>
-            <p className="lead">I design and build fast websites for small shops, start to finish.</p>
-            <div className="hero__actions">
-              <Link className="btn" href="#contact">Start a project</Link>
-              <a className="btn btn--line" href="#work">See the work</a>
-            </div>
+    <main className="deck">
+      <section className="panel hero">
+        <SiteNav />
+        <span className="hero-word" aria-hidden="true">Portfolio</span>
+        <Image className="hero-me" src="/me/hero.webp" alt="Ayush Sharma" width={1122} height={1402} sizes="(min-width: 700px) 60vw, 110vw" preload />
+        <Image className="hero-me hero-rim" src="/me/hero-rim.webp" alt="" width={1122} height={1402} sizes="(min-width: 700px) 60vw, 110vw" loading="eager" />
+        <h1 className="hero-title">
+          <span className="sr-only">Ayush Sharma, developer</span>
+          <span className="hero-name" aria-hidden="true">Ayush Sharma</span>
+          <span className="hero-role" aria-hidden="true">
+            <span><i>De</i><Fill text="ve" from={1} /></span>
+            <span><b>Lo</b><Fill text="per" from={3} /></span>
+          </span>
+        </h1>
+        <div className="hero-side">
+          <p className="hero-fields">Web<br />Android<br />AI</p>
+          <p className="hero-open"><span>Web, Android and AI. </span>Open to SDE internships for Summer 2027.</p>
+          <div className="actions">
+            <a className="btn" href={profile.resume.href} download={profile.resume.filename}>Download resume</a>
+            <a className="btn btn-line hero-work" href="#work">See work</a>
           </div>
-          <ScanFigure />
         </div>
       </section>
 
-      <section id="work" className="work container" aria-labelledby="work-title">
-        <div className="section-head">
-          <h2 id="work-title">Selected work</h2>
-          <p className="section-head__note">Built and shipped solo, from design to deploy.</p>
+      <section id="about" className="panel about">
+        <div className="about-me" data-r="" data-late="">
+          <Image src="/me/avatar.webp" alt="Illustration of Ayush holding a laptop" width={680} height={1040} sizes="(min-width: 700px) 45vw, 80vw" />
+          <Image className="about-rim" src="/me/avatar-rim.webp" alt="" width={680} height={1040} sizes="(min-width: 700px) 45vw, 80vw" loading="eager" />
         </div>
-
-        <article className="feature">
-          <a className="feature__shot ticks" href="https://boringtoolsai.com" target="_blank" rel="noreferrer">
-            <Image src="/work/boringtools.jpg" alt="BoringTools home page: micro-tools for everyday tasks" width={786} height={492} />
-          </a>
-          <div className="feature__body">
-            <h3>BoringTools</h3>
-            <p>Browser-based micro-tools that run on your device. No signup, files never leave the browser.</p>
-            <dl className="figures">
-              <div><dt>Tools shipped</dt><dd className="num">101</dd></div>
-              <div><dt>Built in</dt><dd className="num">100<span className="u"> days</span></dd></div>
-            </dl>
-            <p className="stack">Next.js, TypeScript, WebAssembly, Groq API</p>
-            <div className="feature__links">
-              <a className="btn btn--sm" href="https://boringtoolsai.com" target="_blank" rel="noreferrer">Visit the site</a>
-              <Link className="text-link" href="/projects/boringtools">Case study</Link>
-            </div>
-          </div>
-        </article>
-
-        <article className="feature">
-          <a className="feature__shot ticks" href="https://github.com/ius-sharma/smriti" target="_blank" rel="noreferrer">
-            <Image src="/work/smriti.jpg" alt="Smriti home page: a digital tribute wall to teachers" width={786} height={492} />
-          </a>
-          <div className="feature__body">
-            <h3>Smriti</h3>
-            <p>A digital tribute wall where students thank the teachers who shaped them.</p>
-            <p className="stack">Next.js, Supabase, Resend</p>
-            <div className="feature__links">
-              <a className="btn btn--sm btn--line" href="https://github.com/ius-sharma/smriti" target="_blank" rel="noreferrer">View the code</a>
-            </div>
-          </div>
-        </article>
-
-        <div className="log">
-          <h3 className="log__title">More builds</h3>
-          <table>
-            <thead>
-              <tr><th scope="col">Project</th><th scope="col">What it does</th><th scope="col">Stack</th><th scope="col"><span className="visually-hidden">Link</span></th></tr>
-            </thead>
-            <tbody>
-              {more.map((p) => (
-                <tr key={p.slug}>
-                  <th scope="row">{p.name}</th>
-                  <td>{p.what}</td>
-                  <td className="muted">{p.stack}</td>
-                  <td className="log__link">{p.href ? <a className="text-link" href={p.href} target={p.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">{p.label}</a> : <span className="muted">{p.label}</span>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="about-text">
+          <h2 data-r=""><Words text="Who am I?" /></h2>
+          <p data-r=""><Words text="I’m a computer engineering student at Marwadi University, and I learn by shipping." /></p>
+          <p data-r=""><Words text="In 100 days I built 101 browser tools. I also wrote a voice assistant that runs on my phone and my laptop, and I fix bugs in open source projects like Kestra and Apache ShenYu." /></p>
+          <Facts items={facts} />
         </div>
+        <Image className="prop prop-football" src="/props/football.webp" alt="" width={800} height={788} sizes="24vw" />
       </section>
 
-      <section id="services" className="services container" aria-labelledby="services-title">
-        <div className="section-head">
-          <h2 id="services-title">What I build for you</h2>
-          <p className="section-head__note">Start with the website. Add the rest when you need it.</p>
-        </div>
-        <ol className="svc">
-          {services.map((item, i) => (
-            <li key={item.title} className="svc__row">
-              <span className="svc__n num">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="svc__title">{item.title}</h3>
-              <p className="svc__line">{item.line}</p>
-              <Link className="text-link svc__link" href={item.href}>{item.cta}</Link>
+      <section id="work" className="panel work">
+        <h2 data-r=""><Words text="Things I’ve built" /></h2>
+        <Image data-r="" className="prop prop-monitor" src="/props/monitor.webp" alt="" width={800} height={749} sizes="20vw" />
+        <ul className="work-grid">
+          {projects.map((project) => (
+            <li key={project.slug}>
+              <Link href={`/projects/${project.slug}`} className="card" transitionTypes={["open"]} data-r="">
+                {project.shot ? (
+                  <Morph part="shot" slug={project.slug}>
+                    <div className="shot">
+                      <div className="screen">
+                        <Image src={project.shot.src} alt={project.shot.alt} width={project.shot.width} height={project.shot.height} sizes="(min-width: 700px) 55vw, 95vw" />
+                      </div>
+                    </div>
+                  </Morph>
+                ) : (
+                  <FridayPreview />
+                )}
+                <h3 className="l"><Morph part="title" slug={project.slug}><span>{project.title}</span></Morph></h3>
+                <p><Words text={project.summary} from={8} /></p>
+                <p className="quiet"><Words text={project.note} from={16} /></p>
+              </Link>
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
 
-      <section className="proof container" aria-labelledby="proof-title">
-        <div className="proof__fig ticks">
-          <p className="proof__num num" aria-hidden="true">101</p>
-          <p className="proof__unit">tools, one every day</p>
+      <section id="open-source" className="panel source">
+        <h2 data-r=""><Words text="Merged into open source" /></h2>
+        <Image className="prop prop-controller" src="/props/controller.webp" alt="" width={800} height={637} sizes="24vw" />
+        <ul className="merges">
+          {contributions.map((item) => (
+            <li key={item.href} data-r="">
+              <a href={item.href} target="_blank" rel="noreferrer">
+                <span className="merge-project">{item.project}</span>
+                <span><Words text={item.change} from={14} /></span>
+                <span className="quiet">{item.date}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a className="text-link" href={allContributionsHref} target="_blank" rel="noreferrer">See every merged pull request</a>
+        <div className="skills">
+          <h3 data-r=""><Words text="What I work with" /></h3>
+          <Facts items={skills} />
         </div>
-        <div className="proof__text">
-          <h2 id="proof-title">I set myself 100 days and shipped 101 tools</h2>
-          <dl className="proof__facts">
-            <div><dt>GitHub commits</dt><dd className="num">295<span className="u">+</span></dd></div>
-            <div><dt>Built by</dt><dd>One person</dd></div>
-          </dl>
-          <p className="muted">The same pace goes into your site.</p>
-        </div>
+        <Image className="prop prop-keyboard" src="/props/keyboard.webp" alt="" width={800} height={425} sizes="36vw" />
       </section>
 
-      <section id="contact" className="contact container" aria-labelledby="contact-title">
-        <div className="contact__info">
-          <h2 id="contact-title">Tell me about your shop</h2>
-          <p className="lead">Send a few lines. I reply within a day or two with a plan and a price.</p>
+      <section id="contact" className="panel contact">
+        <div className="contact-text">
+          <h2 data-r="">
+            <span className="sr-only">Let’s work together</span>
+            <span className="letters" aria-hidden="true"><Fill text="Let’s work together" /></span>
+          </h2>
+          <p className="contact-note" data-r=""><Words text="Hiring SDE interns for Summer 2027? Send me a note and I’ll reply within a day or two." /></p>
+          <div className="actions">
+            <a className="btn" href={`mailto:${profile.email}?subject=SDE%20internship`}>Email me</a>
+            <a className="btn btn-line" href={profile.resume.href} download={profile.resume.filename}>Download resume</a>
+          </div>
+          <p className="contact-mail">{profile.email}</p>
           <ul className="reach">
-            <li><span>Email</span><a className="text-link" href={`mailto:${profile.email}?subject=Website%20project`}>{profile.email}</a></li>
-            <li><span>WhatsApp</span><a className="text-link" href="https://wa.me/916205882057" target="_blank" rel="noreferrer">{profile.phone}</a></li>
-            <li><span>LinkedIn</span><a className="text-link" href={profile.linkedin} target="_blank" rel="noreferrer">Ayush Sharma</a></li>
-            <li><span>Based in</span><span className="reach__v">{profile.location}</span></li>
+            {reach.map((item) => (
+              <li key={item.label}>
+                <a href={item.href} target="_blank" rel="noreferrer"><b>{item.label}</b><span className="quiet">{item.value}</span></a>
+              </li>
+            ))}
           </ul>
         </div>
-        <div className="contact__form ticks">
-          <HomeContactForm />
+        <div className="contact-me">
+          <Image src="/me/contact.webp" alt="Ayush Sharma" width={1000} height={1000} sizes="(min-width: 700px) 45vw, 90vw" />
         </div>
       </section>
-
-      <SiteFooter home />
-    </div>
+      <Reveal />
+    </main>
   );
 }

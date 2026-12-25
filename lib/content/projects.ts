@@ -1,174 +1,119 @@
-import type { Project, ProjectSlug } from "./types";
+export type Project = {
+  slug: string;
+  title: string;
+  /** One line for the home page card. */
+  summary: string;
+  /** Second line of the card: the stack, or the state of the work. */
+  note: string;
+  lead: string;
+  meta: { label: string; value: string }[];
+  links: { label: string; href: string }[];
+  /** Friday has no single screenshot, so it gets its own arrangement of screens. */
+  shot: { src: string; width: number; height: number; alt: string } | null;
+  points: { title: string; text: string }[];
+};
 
-// Source and verification details: docs/phase-1-content-audit.md.
 export const projects: Project[] = [
   {
-    "slug": "boringtools",
-    "title": "BoringTools – 101 Micro-Utilities",
-    "badge": "Solo Project | 100-Day Challenge",
-    "role": "Solo developer",
-    "status": "released",
-    "summary": "Built 101 browser-based utilities in 100 days. Core tools process data in the browser using WebAssembly and browser APIs; selected AI features use Groq API. Integrated LibreOffice WASM with scoped COOP/COEP headers for DOC-to-PDF conversion.",
-    "stack": [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "WebAssembly (WASM)",
-      "Groq API"
+    slug: "boringtools",
+    title: "BoringTools",
+    summary: "101 small tools that run inside your browser, built in 100 days. Files stay on your device.",
+    note: "Next.js, TypeScript, WebAssembly, Groq",
+    lead: "I gave myself 100 days to build a useful tool every day, and finished with 101. They convert, count, compress and calculate without a signup.",
+    meta: [
+      { label: "Role", value: "Solo developer" },
+      { label: "Built with", value: "Next.js, TypeScript, Tailwind CSS, WebAssembly, Groq" },
+      { label: "Commits", value: "295+" },
     ],
-    "links": {
-      "live": "https://boringtoolsai.com",
-      "code": "https://github.com/ius-sharma/boring-tools",
-      "internal": "/projects/boringtools"
-    },
-    "screenshots": [],
-    "sources": [
-      "resume-v3",
-      "https://github.com/ius-sharma/boring-tools"
-    ]
-  },
-  {
-    "slug": "vakiogiri",
-    "title": "Vakiogiri – AI Video Clipping",
-    "badge": "Tech Lead | In Development",
-    "role": "Tech lead",
-    "status": "in-development",
-    "summary": "Developing a video clipping platform to identify useful segments in long-form content. The planned workflow combines FastAPI processing, a Next.js preview interface, and Groq-powered transcription and keyword detection.",
-    "stack": [
-      "Python",
-      "FastAPI",
-      "Next.js",
-      "Groq API",
-      "Supabase"
+    links: [
+      { label: "Open BoringTools", href: "https://boringtoolsai.com" },
+      { label: "View the code", href: "https://github.com/ius-sharma/boring-tools" },
     ],
-    "links": {
-      "live": null,
-      "code": null,
-      "internal": null
+    shot: {
+      src: "/work/boringtools.webp",
+      width: 2160,
+      height: 1048,
+      alt: "BoringTools home page with the line: Micro-tools for everyday tasks",
     },
-    "screenshots": [],
-    "sources": [
-      "resume-v3"
-    ]
-  },
-  {
-    "slug": "bhaichara",
-    "title": "Bhaichara – Student Support Platform",
-    "badge": "Full Stack Developer",
-    "role": "Full-stack developer",
-    "status": "built",
-    "summary": "Built a conversational AI platform for student questions about campus life, studies, and wellbeing. Implemented Express REST APIs, JWT authentication, and Groq-powered contextual conversations.",
-    "stack": [
-      "React",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Groq API"
-    ],
-    "links": {
-      "live": null,
-      "code": "https://github.com/ius-sharma/bhaichara-client",
-      "backend": "https://github.com/ius-sharma/bhaichara-backend",
-      "internal": null
-    },
-    "screenshots": [],
-    "sources": [
-      "resume-v3",
-      "https://github.com/ius-sharma"
-    ]
-  },
-  {
-    "slug": "ai-resume-analyzer",
-    "title": "AI Resume Analyzer",
-    "badge": "Full Stack AI App",
-    "role": "Full-stack developer",
-    "status": "released",
-    "summary": "Built a resume analysis application with PDF parsing, AI-generated scores, missing-skill detection, and improvement suggestions using Groq and REST APIs.",
-    "stack": [
-      "React",
-      "Node.js",
-      "Express",
-      "Groq API",
-      "pdf-parse",
-      "Tailwind CSS"
-    ],
-    "links": {
-      "live": "https://ai-resume-analyzer-orcin-rho.vercel.app/",
-      "code": "https://github.com/ius-sharma/ai-resume-analyzer",
-      "internal": "/projects/ai-resume-analyzer"
-    },
-    "screenshots": [
+    points: [
       {
-        "src": "/projects/ai-resume-analyzer/cover+home.png",
-        "alt": "AI Resume Analyzer home screen"
+        title: "Word to PDF in a tab",
+        text: "LibreOffice runs as WebAssembly in the browser. It needs cross-origin isolation, so I scoped the COOP and COEP headers to where it runs.",
       },
       {
-        "src": "/projects/ai-resume-analyzer/upload.png",
-        "alt": "PDF resume upload interface"
+        title: "Files stay with you",
+        text: "Core tools process everything on the device. Only the AI tools call an outside API, through Groq.",
       },
       {
-        "src": "/projects/ai-resume-analyzer/result.png",
-        "alt": "AI-generated resume analysis results"
-      }
+        title: "One site, 101 tools",
+        text: "Dynamic imports and route-based code splitting mean a visitor loads the tool they opened, not all of them.",
+      },
     ],
-    "sources": [
-      "project-content/ai-resume-analyzer.md",
-      "app/projects/ai-resume-analyzer/page.tsx"
-    ]
   },
   {
-    "slug": "ai-code-reviewer",
-    "title": "AI Code Reviewer",
-    "badge": "Developer Productivity Tool",
-    "role": "Full-stack developer",
-    "status": "built",
-    "summary": "Built a code review assistant with Monaco Editor, AI-generated quality feedback, plain-English explanations, and suggested code changes through Groq.",
-    "stack": [
-      "Next.js",
-      "TypeScript",
-      "Node.js",
-      "Express",
-      "Groq SDK",
-      "Monaco Editor"
+    slug: "friday",
+    title: "Friday",
+    summary: "A voice assistant for Android and Windows that understands Hinglish.",
+    note: "Kotlin, C#, Sherpa-ONNX, Gemini",
+    lead: "Say “Friday” and she calls, replies, reminds you, and locks the apps that distract you. She talks Hinglish.",
+    meta: [
+      { label: "Role", value: "Solo developer" },
+      { label: "Android", value: "Kotlin, Sherpa-ONNX, Gemini" },
+      { label: "Windows", value: "C#, WPF, .NET 9" },
     ],
-    "links": {
-      "live": null,
-      "code": "https://github.com/ius-sharma/ai-code-reviewer",
-      "internal": "/projects/ai-code-reviewer"
-    },
-    "screenshots": [],
-    "sources": [
-      "project-content/ai-code-reviewer.md",
-      "https://github.com/ius-sharma"
-    ]
+    links: [
+      { label: "Android code", href: "https://github.com/ius-sharma/Friday-Andriod" },
+      { label: "Windows code", href: "https://github.com/ius-sharma/Friday-Desktop" },
+    ],
+    shot: null,
+    points: [
+      {
+        title: "Hears her name offline",
+        text: "The wake word is spotted on the device. No audio leaves the phone before you say it.",
+      },
+      {
+        title: "Refuses private screens",
+        text: "Banking, UPI and password screens are off limits, even when you ask.",
+      },
+      {
+        title: "Tests without a phone",
+        text: "Parsing and wording live outside Android code, so unit tests run on any computer.",
+      },
+    ],
   },
   {
-    "slug": "oddsocean",
-    "title": "ODDSOCEAN – eSports Community",
-    "badge": "Founder & Lead Developer (Since 2022)",
-    "role": "Founder and lead developer",
-    "status": "community",
-    "summary": "Founded an eSports organisation and led a three-person core team. Organised four tournaments, managing registration, brackets, live streaming, and community workflows.",
-    "stack": [
-      "Community Management",
-      "Tournament Workflows",
-      "Full Stack"
+    slug: "leetlove",
+    title: "LeetLove",
+    summary: "Interactive walkthroughs that show why a LeetCode solution works, step by step.",
+    note: "Next.js, Supabase, E2B, Playwright",
+    lead: "Reading a solution rarely teaches you to find one. LeetLove lets you move the pointers yourself and see why each step is allowed.",
+    meta: [
+      { label: "Role", value: "Solo developer" },
+      { label: "Built with", value: "Next.js, TypeScript, Supabase, E2B, Groq" },
+      { label: "Status", value: "Private beta, five lessons" },
     ],
-    "links": {
-      "live": null,
-      "code": null,
-      "internal": null
+    links: [{ label: "View the code", href: "https://github.com/ius-sharma/Leet-Love" }],
+    shot: {
+      src: "/work/leetlove.webp",
+      width: 1440,
+      height: 900,
+      alt: "LeetLove landing page with an interactive Two Sum II walkthrough",
     },
-    "screenshots": [],
-    "sources": [
-      "resume-v3",
-      "https://github.com/ius-sharma"
-    ]
-  }
+    points: [
+      {
+        title: "You make the move",
+        text: "Hands-on mode asks which value comes next, and tells you when the choice is wrong.",
+      },
+      {
+        title: "Code and picture agree",
+        text: "Each lesson replays a fixed trace of the algorithm, so the pointers and the Python code stay in step.",
+      },
+      {
+        title: "Answers are checked",
+        text: "Tests compare each algorithm’s results with an independent solution.",
+      },
+    ],
+  },
 ];
 
-export function getProject(slug: ProjectSlug): Project {
-  const project = projects.find((item) => item.slug === slug);
-  if (!project) throw new Error(`Missing project content: ${slug}`);
-  return project;
-}
+export const getProject = (slug: string) => projects.find((project) => project.slug === slug);
