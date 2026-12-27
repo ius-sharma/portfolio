@@ -1,4 +1,4 @@
-// Personal facts are transcribed from the user-supplied resume V3.
+// Personal facts are transcribed from resume V4.
 export const profile = {
   name: "Ayush Sharma",
   role: "Full Stack Developer & AI Builder",
@@ -10,8 +10,8 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/ayush-sharma-833163320/",
   availability: "Open for Summer 2027 SDE Internships & Projects",
   resume: {
-    href: "/Ayush_Sharma_Resume_V3.pdf",
-    filename: "Ayush_Sharma_Resume_V3.pdf",
+    href: "/Ayush_Sharma_Resume_V4.pdf",
+    filename: "Ayush_Sharma_Resume_V4.pdf",
   },
   education: {
     degree: "B.Tech in Computer Engineering",
